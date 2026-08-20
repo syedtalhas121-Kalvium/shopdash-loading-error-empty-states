@@ -6,7 +6,7 @@ ShopDash is a React e-commerce dashboard that makes every asynchronous data requ
 
 The production deployment is published through GitHub Pages at:
 
-`https://REPLACE_WITH_GITHUB_OWNER.github.io/shopdash-loading-error-empty-states/`
+`https://syedtalhas121-Kalvium.github.io/shopdash-loading-error-empty-states/`
 
 ## Run locally
 

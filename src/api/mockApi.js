@@ -24,59 +24,31 @@ const customersData = [
   { id: 4, name: 'Alice Williams', email: 'alice.williams@example.com', orders: 3, spent: 450.25 },
 ];
 
-const dashboardStats = {
-  totalRevenue: 15420.50,
-  totalOrders: 284,
-  activeCustomers: 156,
-  averageOrderValue: 54.30
+const dashboardStats = { totalRevenue: 15420.50, totalOrders: 284, activeCustomers: 156, averageOrderValue: 54.30 };
+
+const demoState = () => new URLSearchParams(window.location.search).get('state');
+const resolveDemo = (data, empty, error, wait) => async () => {
+  await delay(wait);
+  const state = demoState();
+  if (state === 'error') throw new Error('Request failed in the demo fixture.');
+  if (state === 'empty') return empty;
+  return data;
 };
 
-export const fetchOrders = async () => {
-  await delay(1500);
-  return ordersData;
-};
-
-export const fetchOrdersEmpty = async () => {
-  await delay(1500);
-  return [];
-};
-
-export const fetchOrdersError = async () => {
-  await delay(1500);
-  throw new Error('Failed to fetch orders from downstream service.');
-};
-
-export const fetchProducts = async () => {
-  await delay(1200);
-  return productsData;
-};
-
-export const fetchProductsEmpty = async () => {
-  await delay(1200);
-  return [];
-};
-
-export const fetchProductsError = async () => {
-  await delay(1200);
-  throw new Error('Unable to connect to inventory database.');
-};
-
-export const fetchCustomers = async () => {
-  await delay(1000);
-  return customersData;
-};
-
-export const fetchCustomersEmpty = async () => {
-  await delay(1000);
-  return [];
-};
-
-export const fetchCustomersError = async () => {
-  await delay(1000);
-  throw new Error('Auth server rejected the customer listing request.');
-};
-
+export const fetchOrders = resolveDemo(ordersData, [], null, 1500);
+export const fetchProducts = resolveDemo(productsData, [], null, 1200);
+export const fetchCustomers = resolveDemo(customersData, [], null, 1000);
 export const fetchDashboardStats = async () => {
   await delay(800);
+  const state = demoState();
+  if (state === 'error') throw new Error('Dashboard metrics are temporarily unavailable.');
+  if (state === 'empty') return null;
   return dashboardStats;
 };
+
+export const fetchOrdersEmpty = async () => { await delay(1500); return []; };
+export const fetchOrdersError = async () => { await delay(1500); throw new Error('Failed to fetch orders from downstream service.'); };
+export const fetchProductsEmpty = async () => { await delay(1200); return []; };
+export const fetchProductsError = async () => { await delay(1200); throw new Error('Unable to connect to inventory database.'); };
+export const fetchCustomersEmpty = async () => { await delay(1000); return []; };
+export const fetchCustomersError = async () => { await delay(1000); throw new Error('Auth server rejected the customer listing request.'); };

@@ -6,7 +6,7 @@ ShopDash is a React e-commerce dashboard that makes every asynchronous data requ
 
 The production deployment is published through GitHub Pages at:
 
-`https://syedtalhas121-Kalvium.github.io/shopdash-loading-error-empty-states/`
+https://syedtalhas121-Kalvium.github.io/shopdash-loading-error-empty-states/
 
 ## Run locally
 
@@ -21,7 +21,7 @@ The application uses deterministic mock API data. For repeatable browser demonst
 | --- | --- | --- | --- |
 | Dashboard | Four KPI skeletons | Retry dashboard metrics | Refresh metrics |
 | Orders | Four order-shaped skeleton cards | Retry order request | Browse products |
-| Products | Six product-shaped skeleton cards | Retry inventory request | Add a product |
+| Products | Six product-shaped skeleton cards | Retry inventory request | Opens a working demo add-product form |
 | Customers | Four table-shaped skeleton rows | Retry customer request | View orders |
 
 ## Reusable components
@@ -31,3 +31,8 @@ The state components are in `src/components/states/` and are exported from `src/
 ## Verification evidence
 
 The `screenshots/` directory contains six browser captures covering loading, error, and empty states on both Orders and Products. `STATES-AUDIT.md` documents the pre-implementation gaps, planned copy, component decisions, and test fixtures. `VERIFICATION-NOTES.md` records the observed happy path and non-happy-path behavior.
+
+## Video walkthrough
+
+[Watch the 2–3 minute loading, error, and empty-state walkthrough](https://drive.google.com/file/d/1Oo38K2dbs8C2O-0COcjyyYeTnCAjyhME/view?usp=sharing)
+

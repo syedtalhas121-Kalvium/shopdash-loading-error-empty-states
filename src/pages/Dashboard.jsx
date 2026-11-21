@@ -18,7 +18,16 @@ const Dashboard = () => {
       <h1 className="text-2xl font-bold text-gray-800 mb-8 tracking-tight">Overview Dashboard</h1>
       {isLoading && <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" aria-label="Loading dashboard metrics"><SkeletonCard variant="kpi" count={4} /></div>}
       {!isLoading && error && <div className="mb-8"><ErrorMessage message="We couldn’t load your dashboard metrics. Check your connection and try again." onRetry={refetch} /></div>}
-      {!isLoading && !error && !stats && <div className="mb-8"><EmptyState title="No metrics yet" message="Your dashboard will come to life after the first orders are recorded." /></div>}
+      {!isLoading && !error && !stats && (
+        <div className="mb-8">
+          <EmptyState
+            title="No metrics yet"
+            message="Your dashboard will come to life after the first orders are recorded. Refresh to check for new activity."
+            actionLabel="Refresh metrics"
+            onAction={refetch}
+          />
+        </div>
+      )}
       {!isLoading && !error && stats && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <StatCard title="Revenue" value={`$${stats.totalRevenue.toLocaleString()}`} icon={DollarSign} color="bg-green-100 text-green-600" />
